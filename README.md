@@ -368,7 +368,7 @@ score = (
 ## 📞 联系我们
 
 - **作者**：rollstone6
-- **邮箱**：593614984@qq.com
+- 联系：通过项目的 GitHub 页面反馈，勿在公开议题中提交隐私信息。
 - **GitHub**：https://github.com/rollstone6
 
 ---

@@ -13,6 +13,7 @@
 运行：cd backend && python -m pytest tests/test_wx_auth.py -v
 """
 import os
+import secrets
 import sys
 import tempfile
 
@@ -21,7 +22,7 @@ _TMP_DB = os.path.join(tempfile.gettempdir(), "petcare_test_wx_auth.db")
 if os.path.exists(_TMP_DB):
     os.remove(_TMP_DB)
 os.environ["DATABASE_URL"] = f"sqlite:///{_TMP_DB}"
-os.environ["JWT_SECRET"] = "test-secret"
+os.environ["JWT_SECRET"] = secrets.token_urlsafe(32)
 os.environ["WX_APPID"] = "wx_test_appid"
 os.environ["WX_APP_SECRET"] = "wx_test_secret"
 

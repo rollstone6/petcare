@@ -21,6 +21,8 @@
 > 服务由 systemd 管理：`systemctl restart petcare`（生产环境实际方式）。
 > 配置通过 `backend/.env` 注入（pydantic-settings 自动加载，工作目录即 backend/）。
 > 模板见 `backend/.env.example`，必配项：`JWT_SECRET`、`ARK_API_KEY`（AI 功能）、`WX_APPID`/`WX_APP_SECRET`（小程序登录）。
+
+请在服务器的 `backend/.env` 中单独配置至少 32 位随机 JWT 签名密钥，权限设为仅服务用户可读。未配置时服务会拒绝启动。不要在命令行或日志中传递密钥。
 > 安全审计 2026-10：AI 密钥只从 .env 读取，Web 进程不再触碰 `~/.hermes/config.yaml`。
 
 ```bash
@@ -245,7 +247,7 @@ hermes cron list
 - **任务ID**: `cf08f3cfbdc7`
 - **频率**: 每天早上 8:00
 - **功能**: 生成变更总结并推送到微信
-- **推送目标**: `weixin:o9cq80wqnbrl9dNQzKokNIvVSRK0@im.wechat`
+- 消息目标：在部署环境的私有配置中设置，不要把个人投递地址写入仓库。
 
 **手动触发**:
 ```bash
